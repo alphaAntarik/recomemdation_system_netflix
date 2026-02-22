@@ -1,0 +1,27 @@
+# Core Data Science Stack (Pinned for NumPy/SciPy/TF compatibility)
+pandas==2.1.4
+numpy==1.26.4
+scipy==1.11.4
+scikit-learn==1.3.2
+matplotlib==3.8.2
+
+# Deep Learning (Known stable version for Python 3.11)
+tensorflow==2.15.0
+
+# Database Connectors
+sqlalchemy==2.0.25
+mysql-connector-python==8.2.0
+
+# Utilities
+python-dotenv==1.0.0
+kagglehub==0.2.1
+ipykernel==6.28.0 # Uncommented and pinned for compatibility
+pandera[io]==0.17.1
+
+
+flask
+flask_cors
+requests
+streamlit
+# Editable/Local Package
+-e .

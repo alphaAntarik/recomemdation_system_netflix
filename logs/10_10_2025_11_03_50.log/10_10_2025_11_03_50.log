@@ -1,0 +1,10 @@
+[ 2025-10-10 11:03:53,585 ] 13 root - INFO - initiating data ingestion
+[ 2025-10-10 11:04:39,164 ] 17 root - INFO - data ingestion completed
+[ 2025-10-10 11:04:39,165 ] 18 root - INFO - initiating data transformation
+[ 2025-10-10 11:13:59,782 ] 34 root - INFO - Entered the save_object method of MainUtils class
+[ 2025-10-10 11:13:59,784 ] 38 root - INFO - Exited the save_object method of MainUtils class
+[ 2025-10-10 11:13:59,785 ] 23 root - INFO - data transformation completed
+[ 2025-10-10 11:13:59,785 ] 25 root - INFO - initiating model training
+[ 2025-10-10 11:14:00,257 ] 34 root - INFO - Entered the save_object method of MainUtils class
+[ 2025-10-10 11:14:00,258 ] 38 root - INFO - Exited the save_object method of MainUtils class
+[ 2025-10-10 11:14:00,258 ] 29 root - INFO - model training completed

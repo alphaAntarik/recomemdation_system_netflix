@@ -1,0 +1,174 @@
+[ 2025-10-07 15:43:22,027 ] 1007 sqlalchemy.pool.impl.QueuePool - ERROR - Exception during reset or similar
+Traceback (most recent call last):
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/mysql/connector/connection_cext.py", line 772, in cmd_query
+    self._cmysql.query(
+    ~~~~~~~~~~~~~~~~~~^
+        query,
+        ^^^^^^
+    ...<3 lines>...
+        query_attrs=self.query_attrs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+_mysql_connector.MySQLInterfaceError: Got a packet bigger than 'max_allowed_packet' bytes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1936, in _exec_single_context
+    self.dialect.do_executemany(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor,
+        ^^^^^^^
+    ...<2 lines>...
+        context,
+        ^^^^^^^^
+    )
+    ^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 948, in do_executemany
+    cursor.executemany(statement, parameters)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/mysql/connector/cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/mysql/connector/cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/mysql/connector/opentelemetry/context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/mysql/connector/connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+mysql.connector.errors.OperationalError: 1153 (08S01): Got a packet bigger than 'max_allowed_packet' bytes
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/pandas/io/sql.py", line 844, in to_sql
+    return pandas_sql.to_sql(
+           ~~~~~~~~~~~~~~~~~^
+        frame,
+        ^^^^^^
+    ...<9 lines>...
+        **engine_kwargs,
+        ^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/pandas/io/sql.py", line 2030, in to_sql
+    total_inserted = sql_engine.insert_records(
+        table=table,
+    ...<7 lines>...
+        **engine_kwargs,
+    )
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/pandas/io/sql.py", line 1579, in insert_records
+    raise err
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/pandas/io/sql.py", line 1570, in insert_records
+    return table.insert(chunksize=chunksize, method=method)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/pandas/io/sql.py", line 1121, in insert
+    num_inserted = exec_insert(conn, keys, chunk_iter)
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/pandas/io/sql.py", line 1012, in _execute_insert
+    result = conn.execute(self.table.insert(), data)
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+    return meth(
+        self,
+        distilled_parameters,
+        execution_options or NO_OPTIONS,
+    )
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/sql/elements.py", line 526, in _execute_on_connection
+    return connection._execute_clauseelement(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self, distilled_params, execution_options
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+    ret = self._execute_context(
+        dialect,
+    ...<8 lines>...
+        cache_hit=cache_hit,
+    )
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1846, in _execute_context
+    return self._exec_single_context(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^
+        dialect, context, statement, parameters
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+    self._handle_dbapi_exception(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        e, str_statement, effective_parameters, cursor, context
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 2355, in _handle_dbapi_exception
+    raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/engine/base.py", line 1936, in _exec_single_context
+    self.dialect.do_executemany(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        cursor,
+        ^^^^^^^
+    ...<2 lines>...
+        context,
+        ^^^^^^^^
+    )
+    ^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 948, in do_executemany
+    cursor.executemany(statement, parameters)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/mysql/connector/cursor_cext.py", line 473, in executemany
+    return self.execute(cast(str, stmt))
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/mysql/connector/cursor_cext.py", line 353, in execute
+    self._connection.cmd_query(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self._stmt_partition["mappable_stmt"],
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+        raw_as_string=self._raw_as_string,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/mysql/connector/opentelemetry/context_propagation.py", line 97, in wrapper
+    return method(cnx, *args, **kwargs)
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/mysql/connector/connection_cext.py", line 781, in cmd_query
+    raise get_mysql_exception(
+        err.errno, msg=err.msg, sqlstate=err.sqlstate
+    ) from err
+sqlalchemy.exc.OperationalError: (mysql.connector.errors.OperationalError) 1153 (08S01): Got a packet bigger than 'max_allowed_packet' bytes
+[SQL: INSERT INTO ratings (`userId`, `movieId`, rating, timestamp) VALUES (%(userId)s, %(movieId)s, %(rating)s, %(timestamp)s)]
+[parameters: [{'userId': 1, 'movieId': 2, 'rating': 3.5, 'timestamp': '2005-04-02 23:53:47'}, {'userId': 1, 'movieId': 29, 'rating': 3.5, 'timestamp': '2005-04-02 23:31:16'}, {'userId': 1, 'movieId': 32, 'rating': 3.5, 'timestamp': '2005-04-02 23:33:39'}, {'userId': 1, 'movieId': 47, 'rating': 3.5, 'timestamp': '2005-04-02 23:32:07'}, {'userId': 1, 'movieId': 50, 'rating': 3.5, 'timestamp': '2005-04-02 23:29:40'}, {'userId': 1, 'movieId': 112, 'rating': 3.5, 'timestamp': '2004-09-10 03:09:00'}, {'userId': 1, 'movieId': 151, 'rating': 4.0, 'timestamp': '2004-09-10 03:08:54'}, {'userId': 1, 'movieId': 223, 'rating': 4.0, 'timestamp': '2005-04-02 23:46:13'}  ... displaying 10 of 20000263 total bound parameter sets ...  {'userId': 138493, 'movieId': 70286, 'rating': 5.0, 'timestamp': '2009-11-13 15:42:24'}, {'userId': 138493, 'movieId': 71619, 'rating': 2.5, 'timestamp': '2009-10-17 20:25:36'}]]
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 985, in _finalize_fairy
+    fairy._reset(
+    ~~~~~~~~~~~~^
+        pool,
+        ^^^^^
+    ...<2 lines>...
+        asyncio_safe=can_manipulate_connection,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/pool/base.py", line 1433, in _reset
+    pool._dialect.do_rollback(self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/sqlalchemy/engine/default.py", line 711, in do_rollback
+    dbapi_connection.rollback()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/antarik/Documents/Ml/Projects/recomendation_system_netflix/recomendation_venv/lib/python3.13/site-packages/mysql/connector/connection_cext.py", line 611, in rollback
+    self._cmysql.rollback()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+_mysql_connector.MySQLInterfaceError: Lost connection to MySQL server during query
